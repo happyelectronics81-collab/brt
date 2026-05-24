@@ -1,0 +1,25 @@
+server {
+    listen 80;
+    server_name ohhyess.test;
+    root /var/www/ohhyess/public;
+    index index.php;
+
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+
+    location ~ \.php$ {
+        include snippets/fastcgi-php.conf;
+        fastcgi_pass unix:/run/php/php8.1-fpm.sock;
+    }
+
+    location ~ /\.(?!well-known).* {
+        deny all;
+    }
+
+    # Never serve raw files from storage/
+    location ~ ^/storage/ {
+        deny all;
+        return 404;
+    }
+}
